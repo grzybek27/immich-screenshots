@@ -1,55 +1,108 @@
 # Immich Screenshots
 
-Mod kliencki do Minecrafta 1.7.10 (Forge, GT New Horizons). Każdy nowy screenshot wysyła w tle do albumu na Twoim serwerze Immich. Plik na dysku zostaje.
+[![Release](https://img.shields.io/github/v/release/grzybek27/immich-screenshots)](https://github.com/grzybek27/immich-screenshots/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+![Minecraft 1.7.10](https://img.shields.io/badge/Minecraft-1.7.10-62b47a)
+![Forge](https://img.shields.io/badge/loader-Forge-orange)
 
-## Instalacja
+**Press F2, and your Minecraft screenshot is in your [Immich](https://immich.app) album.**
 
-1. Skopiuj `build/libs/immichscreenshots-1.1.1.jar` do folderu `mods` instancji. Serwer gry nie potrzebuje tego moda.
-2. Wybierz sposób logowania: klucz API (poniżej) albo [link do albumu](#link-do-albumu-dla-znajomych).
-3. W Immich utwórz klucz API (Ustawienia konta > Klucze API) z uprawnieniami: `asset.upload`, `album.read`, `album.create`, `albumAsset.create`.
-4. W grze wpisz `/immich`, podaj adres serwera i klucz, kliknij **Test połączenia**, a potem **Zapisz**.
+A client-side mod for Minecraft 1.7.10, made for [GT New Horizons](https://www.gtnewhorizons.com). It uploads in the background and always keeps the original file on your disk.
 
-Album (domyślnie `Minecraft`) powstanie sam przy pierwszym screenshocie.
-
-## Link do albumu, dla znajomych
-
-Znajomi nie potrzebują konta ani klucza API.
-
-1. Właściciel albumu udostępnia go w Immich linkiem, włącza w nim możliwość dodawania zdjęć i nie ustawia hasła.
-2. Znajomy instaluje moda, wpisuje `/immich`, wkleja cały link w pole adresu i klika **Zapisz**.
-
-- Zdjęcia należą do właściciela linku i zajmują jego miejsce.
-- Kto ma link, ten może dodawać zdjęcia i oglądać album, także opisy ze współrzędnymi i adresem serwera. Opis można wyłączyć.
-- `/immich import` wysyła przez link wszystkie stare screenshoty za każdym razem. Duplikaty nie powstaną, ale potrwa to dłużej, a zdjęcia z kosza właściciela nie są pomijane.
-
-## Komendy
-
-| Komenda | Działanie |
+| In the chat | Settings |
 | --- | --- |
-| `/immich` | otwiera ustawienia |
-| `/immich import` | wysyła stare screenshoty, pomijając te, które Immich już ma lub które są w jego koszu |
-| `/immich status` | pokazuje liczbę czekających screenshotów |
-| `/immich retry` | od razu ponawia wysyłanie |
+| ![Chat messages with links to uploaded screenshots](docs/chat.png) | ![Settings screen after a successful connection test](docs/settings.png) |
 
-## Warto wiedzieć
+## Features
 
-- Gdy serwer nie działa, screenshoty czekają w kolejce (`immichscreenshots/queue.json`), także po restarcie gry.
-- Wysyłany jest każdy plik PNG, który pojawi się w folderze `screenshots`, również wklejony ręcznie.
-- Opis zdjęcia zawiera świat albo nazwę i adres serwera, nazwę gracza, wymiar, pozycję i biom. Można go wyłączyć w ustawieniach.
-- Klucz API lub link jest zapisany otwartym tekstem w `config/immichscreenshots.cfg`. Usuń ten plik, zanim komuś udostępnisz instancję.
-- Jeśli Immich stoi za reverse proxy i pojawia się błąd HTTP 413, zwiększ w proxy limit rozmiaru wysyłanych plików.
+- **Automatic upload** of every new screenshot, with a clickable link in the chat.
+- **Two ways to connect:** your own API key, or just a shared album link. Friends need no Immich account.
+- **Useful descriptions:** world or server, player, dimension, position and biome. You can turn them off.
+- **Nothing gets lost:** if the server is down, screenshots wait in a queue, even after a restart.
+- **Import** of the screenshots you already have.
+- **Settings screen** with a connection test. The API key and the secret part of the link are hidden on screen.
+- English and Polish translations.
 
-## Budowanie
+## Installation
 
-Potrzebny jest JDK 25 i Git:
+1. Download `immichscreenshots-1.1.1.jar` from the [latest release](https://github.com/grzybek27/immich-screenshots/releases/latest). You do not need the `-dev` and `-sources` files.
+2. Put it in the `mods` folder of your instance. The Minecraft server does not need the mod.
+3. Start the game, enter a world and type `/immich`.
+
+## Connecting to Immich
+
+### With an API key
+
+Best for your own account.
+
+1. In Immich, open **Account Settings > API Keys** and create a key with these permissions: `asset.upload`, `album.read`, `album.create`, `albumAsset.create`.
+2. In the game, enter the server address, the key and an album name.
+3. Click **Test connection**, then **Save**.
+
+The album is created with the first upload if it does not exist.
+
+### With a shared album link
+
+Best for a group of friends.
+
+1. The album owner creates a shared link in Immich, allows uploads and sets **no password**.
+2. Everyone else pastes the whole link (`https://…/share/…` or `https://…/s/…`) into the address field and clicks **Save**.
+
+Good to know:
+
+- Uploaded photos belong to the owner of the link and use the owner's storage.
+- Anyone with the link can add photos, and can usually see the album, including positions and server addresses in the descriptions.
+- `/immich import` sends all old screenshots again each time. Immich drops the duplicates.
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `/immich` | Opens the settings |
+| `/immich import` | Uploads old screenshots. With an API key, it skips those already in Immich or in its trash |
+| `/immich status` | Shows how many screenshots are waiting |
+| `/immich retry` | Retries waiting uploads right away |
+
+## Compatibility
+
+| | |
+| --- | --- |
+| Minecraft | 1.7.10 with Forge 10.13.4.1614 |
+| Modpack | Loads in GT New Horizons 2.9.2 on Java 25 |
+| Immich | Written for versions 2, 3 and 4. The automated tests use a simulated server, so please report problems with a real one |
+
+## Privacy and security
+
+- The mod connects only to the Immich address you enter. It has no telemetry.
+- The API key or link is stored as plain text in `config/immichscreenshots.cfg`. **Delete that file before sharing your instance.**
+- Use an `https://` address outside your home network. With `http://`, others on the network could read the key.
+- Every PNG file that appears in the `screenshots` folder is uploaded, including files you copy there yourself.
+
+## Troubleshooting
+
+| Problem | What to do |
+| --- | --- |
+| `HTTP 413` | Raise the upload size limit in your reverse proxy |
+| The API key lacks a permission | Add the four permissions listed above |
+| The album link does not work | Check that it has not expired, allows uploads and has no password |
+| Uploads are paused | Fix the settings with `/immich`; saving them resumes uploading |
+
+Still stuck? [Open an issue](https://github.com/grzybek27/immich-screenshots/issues) with the chat message and your Immich version. Remove your server address and link first.
+
+## Building
+
+You need JDK 25 and Git.
 
 ```
-set VERSION=1.1.1
-gradlew build
+git clone https://github.com/grzybek27/immich-screenshots.git
+cd immich-screenshots
+./gradlew build
 ```
 
-Część sieciową testuje `gradlew test`, na udawanym serwerze Immich.
+The mod appears in `build/libs`. `./gradlew test` runs only the tests.
 
-## Licencja
+## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). The build setup comes from the GTNH example mod; see [NOTICE](NOTICE.md).
+
+This is an unofficial fan project. It is not affiliated with Immich, GT New Horizons, Mojang or Microsoft.
