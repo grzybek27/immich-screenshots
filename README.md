@@ -69,7 +69,7 @@ Good to know:
 | --- | --- |
 | Minecraft | 1.7.10 with Forge 10.13.4.1614 |
 | Modpack | Loads in GT New Horizons 2.9.2 on Java 25 |
-| Immich | Written for versions 2, 3 and 4. The automated tests use a simulated server, so please report problems with a real one |
+| Immich | Works with a real Immich 4 server. Also written for versions 2 and 3, but tested there only against a simulated server, so please report any problems |
 
 ## Privacy and security
 
